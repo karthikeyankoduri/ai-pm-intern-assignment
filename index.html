@@ -4,7 +4,6 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Leadership Portfolio | Rajan Iyer</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -20,6 +19,7 @@
       }
     };
   </script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
@@ -497,6 +497,7 @@
 
   <script>
     (() => {
+      try {
       const twilight = document.getElementById('twilight');
       const walker = document.getElementById('walker');
       const employeeCanvas = document.getElementById('employeeCanvas');
@@ -857,6 +858,9 @@
           walker.classList.remove('is-3d-ready');
         }
       });
+      } catch (error) {
+        console.error('Portfolio interactions failed to initialize:', error);
+      }
     })();
   </script>
 </body>
