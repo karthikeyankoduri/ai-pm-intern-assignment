@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leadership Portfolio | Rajan Iyer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif']
+          },
+          boxShadow: {
+            glass: '0 24px 80px rgba(41, 48, 67, 0.14)',
+            line: '0 18px 50px rgba(81, 87, 112, 0.22)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: #f7f1ea;
+      color: #1f2933;
+    }
+
+    .sky {
+      position: fixed;
+      inset: 0;
+      z-index: -30;
+      pointer-events: none;
+    }
+
+    .sky-morning {
+      background:
+        radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.92) 0 11%, transparent 28%),
+        radial-gradient(circle at 78% 18%, rgba(255, 232, 192, 0.55) 0 10%, transparent 32%),
+        linear-gradient(180deg, #dfefff 0%, #f7ead9 48%, #f9f7f2 100%);
+    }
+
+    .sky-twilight {
+      opacity: 0;
+      background:
+        radial-gradient(circle at 72% 24%, rgba(255, 181, 126, 0.58) 0 9%, transparent 26%),
+        linear-gradient(180deg, #25304d 0%, #75617a 46%, #d99f79 78%, #f3d6b7 100%);
+      transition: opacity 120ms linear;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: -20;
+      pointer-events: none;
+      opacity: 0.16;
+      background-image:
+        linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, transparent, black 20%, black 78%, transparent);
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 80px rgba(41, 48, 67, 0.14);
+    }
+
+    .panel {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 720ms ease, transform 720ms ease;
+    }
+
+    .panel.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .track-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      width: min(1120px, calc(100vw - 20px));
+      height: 250px;
+      transform: translateX(-50%);
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 30px 42px rgba(31, 40, 58, 0.28));
+    }
+
+    #stairTrack {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .stair-asset {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 1;
+    }
+
+    .walker {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 150px;
+      height: 222px;
+      z-index: 6;
+      pointer-events: none;
+      transform: translate3d(-100px, -100px, 0);
+      transform-origin: 50% 88%;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 26px 28px rgba(28, 36, 53, 0.32));
+      --fallback-facing: -1;
+    }
+
+    .walker::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 7px;
+      bottom: 2px;
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(42, 48, 64, 0.18);
+      filter: blur(8px);
+      transform: skewX(-18deg);
+    }
+
+    .walker svg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .walker img {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform: scaleX(var(--fallback-facing));
+    }
+
+    #employeeCanvas {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 420ms ease;
+    }
+
+    .walker.is-3d-ready #employeeCanvas {
+      opacity: 1;
+    }
+
+    .walker.is-3d-ready img {
+      display: none;
+    }
+
+    .walker .leg-front {
+      animation: walkFront 1080ms ease-in-out infinite alternate;
+      transform-origin: 43px 74px;
+    }
+
+    .walker .leg-back {
+      animation: walkBack 1080ms ease-in-out infinite alternate;
+      transform-origin: 40px 74px;
+    }
+
+    .walker .arm-front {
+      animation: armFront 1080ms ease-in-out infinite alternate;
+      transform-origin: 43px 47px;
+    }
+
+    .walker .arm-back {
+      animation: armBack 1080ms ease-in-out infinite alternate;
+      transform-origin: 38px 47px;
+    }
+
+    @keyframes walkFront {
+      from { transform: rotate(-4deg) translateY(0); }
+      to { transform: rotate(6deg) translateY(-1px); }
+    }
+
+    @keyframes walkBack {
+      from { transform: rotate(5deg) translateY(-1px); }
+      to { transform: rotate(-5deg) translateY(0); }
+    }
+
+    @keyframes armFront {
+      from { transform: rotate(4deg); }
+      to { transform: rotate(-5deg); }
+    }
+
+    @keyframes armBack {
+      from { transform: rotate(-5deg); }
+      to { transform: rotate(4deg); }
+    }
+
+    .metric-number {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0;
+    }
+
+    .threshold {
+      left: 60%;
+      background-image: linear-gradient(to bottom, rgba(88, 98, 118, 0.65) 50%, transparent 50%);
+      background-size: 1px 8px;
+    }
+
+    @media (max-width: 720px) {
+      .track-wrap {
+        bottom: 18px;
+        height: 168px;
+      }
+
+      .walker {
+        width: 110px;
+        height: 164px;
+      }
+    }
+
+    @media (max-height: 760px) {
+      .track-wrap {
+        bottom: -16px;
+        opacity: 0.72;
+        transform: translateX(-50%) scale(0.92);
+        transform-origin: bottom center;
+      }
+
+      .walker {
+        opacity: 0.9;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .panel {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+  <div class="sky sky-morning"></div>
+  <div id="twilight" class="sky sky-twilight"></div>
+  <div class="grain"></div>
+
+  <div class="track-wrap" aria-hidden="true">
+    <img class="stair-asset" src="assets/staircase-realistic.svg" alt="" />
+    <svg id="stairTrack" viewBox="0 0 980 190" preserveAspectRatio="none">
+      <path id="walkPath" d="M 42 148 L 150 148 L 150 126 L 258 126 L 258 104 L 366 104 L 366 82 L 474 82 L 474 60 L 582 60 L 582 38 L 690 38 L 690 18 L 872 18"
+        fill="none" stroke="transparent" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+    </svg>
+  </div>
+  <div id="walker" class="walker" aria-hidden="true">
+    <canvas id="employeeCanvas"></canvas>
+    <img src="assets/employee-walking.svg" alt="" />
+  </div>
+
+  <header class="fixed left-0 right-0 top-0 z-40 px-5 py-4">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-white/45 bg-white/45 px-5 py-3 text-sm text-slate-700 shadow-sm backdrop-blur-md">
+      <div class="min-w-0">
+        <p class="truncate font-semibold text-slate-950">Rajan Iyer</p>
+        <p class="truncate text-xs text-slate-500">March 2026 Leadership Portfolio</p>
+      </div>
+      <div class="hidden items-center gap-2 text-xs text-slate-500 sm:flex">
+        <span class="rounded-full bg-emerald-500/10 px-3 py-1 font-medium text-emerald-800">Ahead for V3</span>
+        <span>UID: PDGMS-EMP-00512</span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative z-10">
+    <section id="signal" class="relative flex min-h-screen items-center px-5 py-28">
+      <div class="mx-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-[1.15fr_.85fr]">
+        <div class="panel">
+          <p class="mb-5 text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">Signal</p>
+          <h1 class="max-w-4xl text-6xl font-extrabold leading-[0.95] text-slate-950 sm:text-7xl lg:text-8xl">
+            Strongest month since joining.
+          </h1>
+          <p class="mt-8 max-w-2xl text-xl leading-8 text-slate-700">
+            Rajan moved from solid operator to emerging program lead: a 71 composite score, a 7-point jump from last month, and a V3 projection now nearly three months ahead of plan.
+          </p>
+        </div>
+
+        <div class="panel glass rounded-[2rem] p-7">
+          <div class="flex items-start justify-between gap-6">
+            <div>
+              <p class="text-sm font-medium text-slate-500">Composite score</p>
+              <p class="metric-number mt-2 text-8xl font-extrabold leading-none text-slate-950">71</p>
+            </div>
+            <div class="rounded-full bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-800">+7 MoM</div>
+          </div>
+          <p class="mt-7 text-base leading-7 text-slate-700">
+            Breakthrough delivery in Facility 3 batch validation made the difference. Delivery and original work now clear V3 expectations; framework application remains the sharpest growth edge.
+          </p>
+          <div class="mt-8 grid grid-cols-3 gap-3">
+            <div class="rounded-2xl bg-white/55 p-4">
+              <p class="text-xs text-slate-500">Level</p>
+              <p class="mt-1 text-2xl font-bold text-slate-950">V2</p>
+            </div>
+            <div class="rounded-2xl bg-white/55 p-4">
+              <p class="text-xs text-slate-500">Pace</p>
+              <p class="mt-1 text-2xl font-bold text-slate-950">Ahead</p>
+            </div>
+            <div class="rounded-2xl bg-white/55 p-4">
+              <p class="text-xs text-slate-500">Week</p>
+              <p class="mt-1 text-2xl font-bold text-slate-950">W13</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contribution" class="relative flex min-h-screen items-center px-5 py-28">
+      <div class="mx-auto w-full max-w-6xl">
+        <div class="panel max-w-3xl">
+          <p class="mb-5 text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">Contribution</p>
+          <h2 class="text-5xl font-extrabold leading-tight text-slate-950 sm:text-6xl">He broke the approval logjam.</h2>
+          <p class="mt-7 text-xl leading-8 text-slate-700">
+            Rajan shipped 16 of 20 deliverables, led by the process validation protocol that had been cycling between regulatory affairs and QA since December. Instead of waiting through sequential sign-offs, he brought both teams into one joint review and turned a stuck protocol into a repeatable approval pattern.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-4 lg:grid-cols-[.9fr_1.1fr]">
+          <div class="panel glass rounded-[2rem] p-7">
+            <p class="text-sm font-medium text-slate-500">Delivery evidence</p>
+            <div class="mt-5 flex items-end gap-4">
+              <p class="metric-number text-8xl font-extrabold leading-none text-slate-950">16</p>
+              <p class="pb-3 text-lg font-semibold text-slate-600">of 20 delivered</p>
+            </div>
+            <div class="mt-7 h-3 overflow-hidden rounded-full bg-slate-200/60">
+              <div class="h-full w-[80%] rounded-full bg-slate-950"></div>
+            </div>
+            <div class="mt-5 grid grid-cols-3 gap-3 text-sm">
+              <div class="rounded-2xl bg-white/55 p-4"><span class="block text-slate-500">In progress</span><b class="text-xl text-slate-950">2</b></div>
+              <div class="rounded-2xl bg-white/55 p-4"><span class="block text-slate-500">Awaiting review</span><b class="text-xl text-slate-950">1</b></div>
+              <div class="rounded-2xl bg-white/55 p-4"><span class="block text-slate-500">Not started</span><b class="text-xl text-slate-950">1</b></div>
+            </div>
+          </div>
+
+          <div class="panel glass rounded-[2rem] p-7">
+            <div class="flex items-start justify-between gap-5">
+              <div>
+                <p class="text-sm font-medium text-slate-500">Original work</p>
+                <p class="mt-2 text-4xl font-extrabold text-slate-950">7 knowledge contributions</p>
+              </div>
+              <span class="rounded-full bg-sky-500/10 px-3 py-1.5 text-sm font-semibold text-sky-900">Quality adopted SOP</span>
+            </div>
+            <div class="mt-6 space-y-4 text-sm leading-6 text-slate-700">
+              <p class="border-l-2 border-slate-900/35 pl-4">Process validation protocol for 3 product families and 12 SKUs.</p>
+              <p class="border-l-2 border-slate-900/20 pl-4">Deviation investigation SOP, now mandated across all three manufacturing facilities.</p>
+              <p class="border-l-2 border-slate-900/20 pl-4">Equipment qualification matrix for 14 critical Facility 3 equipment items.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capability" class="relative flex min-h-screen items-center px-5 py-28">
+      <div class="mx-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-[.9fr_1.1fr]">
+        <div class="panel">
+          <p class="mb-5 text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">Capability</p>
+          <h2 class="text-5xl font-extrabold leading-tight text-slate-950 sm:text-6xl">High output. One deliberate growth edge.</h2>
+          <p class="mt-7 text-xl leading-8 text-slate-700">
+            Delivery and engagement are Rajan's strongest areas. The gap is not effort; it is method. He often solves production issues through direct troubleshooting, which works quickly, but V3 readiness depends on making the diagnostic framework visible and reusable.
+          </p>
+        </div>
+
+        <div class="panel glass rounded-[2rem] p-7">
+          <div class="mb-6 flex items-center justify-between">
+            <p class="text-sm font-semibold text-slate-600">Next-level threshold</p>
+            <p class="text-sm font-semibold text-slate-950">60</p>
+          </div>
+          <div class="space-y-6">
+            <div class="relative">
+              <div class="mb-2 flex justify-between text-sm"><span class="font-medium text-slate-700">Delivery</span><span class="font-bold text-slate-950">80</span></div>
+              <div class="relative h-3 rounded-full bg-slate-200/70"><span class="threshold absolute -top-2 bottom-[-8px] w-px"></span><div class="h-full w-[80%] rounded-full bg-emerald-700"></div></div>
+            </div>
+            <div class="relative">
+              <div class="mb-2 flex justify-between text-sm"><span class="font-medium text-slate-700">Original work</span><span class="font-bold text-slate-950">74</span></div>
+              <div class="relative h-3 rounded-full bg-slate-200/70"><span class="threshold absolute -top-2 bottom-[-8px] w-px"></span><div class="h-full w-[74%] rounded-full bg-sky-800"></div></div>
+            </div>
+            <div class="relative">
+              <div class="mb-2 flex justify-between text-sm"><span class="font-medium text-slate-700">Target impact</span><span class="font-bold text-slate-950">68</span></div>
+              <div class="relative h-3 rounded-full bg-slate-200/70"><span class="threshold absolute -top-2 bottom-[-8px] w-px"></span><div class="h-full w-[68%] rounded-full bg-indigo-800"></div></div>
+            </div>
+            <div class="relative">
+              <div class="mb-2 flex justify-between text-sm"><span class="font-medium text-slate-700">Framework use</span><span class="font-bold text-rose-900">52</span></div>
+              <div class="relative h-3 rounded-full bg-slate-200/70"><span class="threshold absolute -top-2 bottom-[-8px] w-px"></span><div class="h-full w-[52%] rounded-full bg-rose-700"></div></div>
+            </div>
+            <div class="relative">
+              <div class="mb-2 flex justify-between text-sm"><span class="font-medium text-slate-700">Process adoption</span><span class="font-bold text-amber-900">58</span></div>
+              <div class="relative h-3 rounded-full bg-slate-200/70"><span class="threshold absolute -top-2 bottom-[-8px] w-px"></span><div class="h-full w-[58%] rounded-full bg-amber-700"></div></div>
+            </div>
+            <div class="relative">
+              <div class="mb-2 flex justify-between text-sm"><span class="font-medium text-slate-700">Engagement</span><span class="font-bold text-slate-950">85</span></div>
+              <div class="relative h-3 rounded-full bg-slate-200/70"><span class="threshold absolute -top-2 bottom-[-8px] w-px"></span><div class="h-full w-[85%] rounded-full bg-slate-950"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="constraints" class="relative flex min-h-screen items-center px-5 py-28">
+      <div class="mx-auto w-full max-w-6xl">
+        <div class="panel max-w-3xl">
+          <p class="mb-5 text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">Constraints</p>
+          <h2 class="text-5xl font-extrabold leading-tight text-slate-950 sm:text-6xl">The month was productive, not frictionless.</h2>
+          <p class="mt-7 text-xl leading-8 text-slate-700">
+            Rajan raised 8 constraints and resolved 5. The pattern is diagnostic: external dependency delays and approval bottlenecks slowed throughput. One improvement already changed the system, with joint protocol reviews replacing a sequential cycle that previously added three weeks.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-4 lg:grid-cols-3">
+          <div class="panel glass rounded-[2rem] border-l-4 border-l-rose-300 p-7">
+            <p class="text-sm font-medium text-slate-500">Open blocker</p>
+            <h3 class="mt-3 text-2xl font-bold text-slate-950">Contract lab turnaround</h3>
+            <p class="mt-4 text-sm leading-6 text-slate-700">4 open deviations waiting 18+ days for root-cause results.</p>
+          </div>
+          <div class="panel glass rounded-[2rem] border-l-4 border-l-rose-300 p-7">
+            <p class="text-sm font-medium text-slate-500">Open blocker</p>
+            <h3 class="mt-3 text-2xl font-bold text-slate-950">Second shift vacancy</h3>
+            <p class="mt-4 text-sm leading-6 text-slate-700">Single-shift operation since February is capping throughput at 60% of Facility 3 capacity.</p>
+          </div>
+          <div class="panel glass rounded-[2rem] border-l-4 border-l-emerald-300 p-7">
+            <p class="text-sm font-medium text-slate-500">Resolved pattern</p>
+            <h3 class="mt-3 text-2xl font-bold text-slate-950">Regulatory review cycle</h3>
+            <p class="mt-4 text-sm leading-6 text-slate-700">Joint review sessions now save roughly 3 weeks per protocol.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trajectory" class="relative flex min-h-screen items-center px-5 py-28">
+      <div class="mx-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-[1.1fr_.9fr]">
+        <div class="panel">
+          <p class="mb-5 text-sm font-semibold uppercase tracking-[0.24em] text-white/65">Trajectory</p>
+          <h2 class="text-5xl font-extrabold leading-tight text-white sm:text-6xl">V3 is now in sight.</h2>
+          <p class="mt-7 text-xl leading-8 text-white/78">
+            Rajan is projected for V3 in February 2027, ahead of the planned May 2027 milestone. The route is specific: keep the delivery engine, then make framework use and process adoption explicit enough for others to learn from.
+          </p>
+        </div>
+
+        <div class="panel glass rounded-[2rem] p-7">
+          <div class="flex items-end justify-between gap-5">
+            <div>
+              <p class="text-sm font-medium text-slate-500">Projected next level</p>
+              <p class="mt-2 text-7xl font-extrabold leading-none text-slate-950">V3</p>
+            </div>
+            <div class="pb-2 text-right">
+              <p class="text-sm font-medium text-slate-500">Eligibility</p>
+              <p class="text-2xl font-bold text-slate-950">Feb 15, 2027</p>
+            </div>
+          </div>
+          <div class="mt-8 space-y-4">
+            <div class="flex items-center gap-4"><span class="h-3 w-3 rounded-full bg-slate-950"></span><span class="text-sm text-slate-600">V1 achieved Aug 2024</span></div>
+            <div class="flex items-center gap-4"><span class="h-3 w-3 rounded-full bg-slate-950"></span><span class="text-sm text-slate-600">V2 achieved Nov 2025</span></div>
+            <div class="flex items-center gap-4"><span class="h-3 w-3 rounded-full bg-emerald-600"></span><span class="text-sm font-semibold text-slate-950">V3 projected Feb 2027</span></div>
+            <div class="flex items-center gap-4"><span class="h-3 w-3 rounded-full bg-slate-300"></span><span class="text-sm text-slate-600">V4 planned Aug 2030</span></div>
+          </div>
+          <div class="mt-8 rounded-2xl bg-rose-50/70 p-5">
+            <p class="text-sm font-semibold text-rose-950">Gap drivers</p>
+            <p class="mt-2 text-sm leading-6 text-rose-900">Framework application 52 and process adoption 58 are below the 60 minimum for V3 readiness.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const twilight = document.getElementById('twilight');
+      const walker = document.getElementById('walker');
+      const employeeCanvas = document.getElementById('employeeCanvas');
+      const svg = document.getElementById('stairTrack');
+      const path = document.getElementById('walkPath');
+      const panels = document.querySelectorAll('.panel');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const pathPoints = [[42,148],[150,148],[150,126],[258,126],[258,104],[366,104],[366,82],[474,82],[474,60],[582,60],[582,38],[690,38],[690,18],[872,18]];
+      const pathSegments = [];
+      let pathLength = 0;
+      let svgRect = null;
+      let ticking = false;
+      let character3d = null;
+      let targetProgress = 0;
+      let smoothProgress = 0;
+      let currentX = -100;
+      let currentY = -100;
+      let targetX = -100;
+      let targetY = -100;
+      let animationStarted = false;
+      let targetDirection = 1;
+      let smoothDirection = 1;
+
+      const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+      const measureFallbackPath = () => {
+        pathSegments.length = 0;
+        let total = 0;
+        for (let i = 1; i < pathPoints.length; i += 1) {
+          const [x1, y1] = pathPoints[i - 1];
+          const [x2, y2] = pathPoints[i];
+          const length = Math.hypot(x2 - x1, y2 - y1);
+          pathSegments.push({ x1, y1, x2, y2, start: total, length });
+          total += length;
+        }
+        return total;
+      };
+
+      const getFallbackPointAtLength = (distance) => {
+        const segment = pathSegments.find((item) => distance <= item.start + item.length) || pathSegments[pathSegments.length - 1];
+        const local = clamp((distance - segment.start) / segment.length, 0, 1);
+        return {
+          x: segment.x1 + (segment.x2 - segment.x1) * local,
+          y: segment.y1 + (segment.y2 - segment.y1) * local
+        };
+      };
+
+      const loadThree = () => new Promise((resolve) => {
+        if (window.THREE) {
+          resolve(true);
+          return;
+        }
+
+        const sources = [
+          'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+          'https://unpkg.com/three@0.128.0/build/three.min.js',
+          'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js'
+        ];
+        let index = 0;
+
+        const tryNext = () => {
+          if (index >= sources.length) {
+            console.warn('Three.js could not be loaded; showing SVG employee fallback.');
+            resolve(false);
+            return;
+          }
+
+          const script = document.createElement('script');
+          script.src = sources[index];
+          script.async = true;
+          script.onload = () => resolve(!!window.THREE);
+          script.onerror = () => {
+            index += 1;
+            tryNext();
+          };
+          document.head.appendChild(script);
+        };
+
+        tryNext();
+      });
+
+      const measure = () => {
+        pathLength = typeof path.getTotalLength === 'function' ? path.getTotalLength() : measureFallbackPath();
+        svgRect = svg.getBoundingClientRect();
+        if (character3d) character3d.resize();
+      };
+
+      const createLimb = (radius, length, material) => {
+        const group = new THREE.Group();
+        const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 0.86, length, 18), material);
+        mesh.position.y = -length / 2;
+        mesh.castShadow = true;
+        group.add(mesh);
+        return group;
+      };
+
+      const createShoe = (material) => {
+        const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.07, 0.32), material);
+        shoe.castShadow = true;
+        shoe.position.set(0.02, -0.86, 0.07);
+        return shoe;
+      };
+
+      const createEmployee3d = () => {
+        if (!window.THREE || !employeeCanvas) return null;
+
+        const scene = new THREE.Scene();
+        const renderer = new THREE.WebGLRenderer({ canvas: employeeCanvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+
+        const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
+        camera.position.set(0.2, 1.05, 7.2);
+        camera.lookAt(0, 0.15, 0);
+
+        const hemi = new THREE.HemisphereLight(0xf7fbff, 0x6e5a4b, 1.7);
+        scene.add(hemi);
+
+        const key = new THREE.DirectionalLight(0xffffff, 2.8);
+        key.position.set(3.2, 4.6, 5.5);
+        key.castShadow = true;
+        scene.add(key);
+
+        const rim = new THREE.DirectionalLight(0xc7ddff, 1.2);
+        rim.position.set(-3.8, 2.4, -3.2);
+        scene.add(rim);
+
+        const suitMat = new THREE.MeshStandardMaterial({ color: 0x273245, roughness: 0.58, metalness: 0.08 });
+        const suitDarkMat = new THREE.MeshStandardMaterial({ color: 0x141b29, roughness: 0.64, metalness: 0.04 });
+        const shirtMat = new THREE.MeshStandardMaterial({ color: 0xf3f5f7, roughness: 0.42, metalness: 0.02 });
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xbd8567, roughness: 0.54, metalness: 0.01 });
+        const hairMat = new THREE.MeshStandardMaterial({ color: 0x141923, roughness: 0.7, metalness: 0.02 });
+        const caseMat = new THREE.MeshStandardMaterial({ color: 0x46372f, roughness: 0.62, metalness: 0.08 });
+        const soleMat = new THREE.MeshStandardMaterial({ color: 0x0c111a, roughness: 0.7, metalness: 0.02 });
+
+        const root = new THREE.Group();
+        const facingAngle = 1.08;
+        root.rotation.set(0.02, facingAngle, 0);
+        root.position.y = -0.5;
+        scene.add(root);
+
+        const hips = new THREE.Group();
+        hips.position.y = 0.24;
+        root.add(hips);
+
+        const torso = new THREE.Group();
+        torso.position.y = 0.74;
+        root.add(torso);
+
+        const jacket = new THREE.Group();
+        const jacketBody = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 0.78, 28), suitMat);
+        jacketBody.scale.set(0.95, 1, 0.62);
+        jacketBody.castShadow = true;
+        jacket.add(jacketBody);
+        const leftShoulder = new THREE.Mesh(new THREE.SphereGeometry(0.16, 18, 12), suitMat);
+        leftShoulder.position.set(-0.24, 0.32, 0);
+        leftShoulder.scale.set(1, 0.52, 0.62);
+        leftShoulder.castShadow = true;
+        jacket.add(leftShoulder);
+        const rightShoulder = leftShoulder.clone();
+        rightShoulder.position.x = 0.24;
+        jacket.add(rightShoulder);
+        torso.add(jacket);
+
+        const shirt = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.74, 0.035), shirtMat);
+        shirt.position.set(0.02, 0, 0.205);
+        shirt.castShadow = true;
+        torso.add(shirt);
+
+        const tie = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.56, 0.043), suitDarkMat);
+        tie.position.set(0.04, -0.08, 0.232);
+        tie.rotation.z = -0.04;
+        torso.add(tie);
+
+        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.11, 0.16, 18), skinMat);
+        neck.position.y = 0.49;
+        torso.add(neck);
+
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 32, 24), skinMat);
+        head.scale.set(0.88, 1.08, 0.86);
+        head.position.y = 0.73;
+        head.castShadow = true;
+        torso.add(head);
+
+        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.225, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.48), hairMat);
+        hair.scale.set(0.9, 0.58, 0.9);
+        hair.position.set(0, 0.86, 0.015);
+        hair.rotation.x = -0.16;
+        torso.add(hair);
+
+        const leftLeg = createLimb(0.075, 0.82, suitDarkMat);
+        const rightLeg = createLimb(0.075, 0.82, suitDarkMat);
+        leftLeg.position.set(-0.13, 0.12, 0);
+        rightLeg.position.set(0.13, 0.12, 0);
+        hips.add(leftLeg, rightLeg);
+        leftLeg.add(createShoe(soleMat));
+        rightLeg.add(createShoe(soleMat));
+
+        const leftArm = createLimb(0.058, 0.68, suitMat);
+        const rightArm = createLimb(0.058, 0.68, suitMat);
+        leftArm.position.set(-0.35, 0.34, 0.02);
+        rightArm.position.set(0.36, 0.34, 0.02);
+        torso.add(leftArm, rightArm);
+
+        const leftHand = new THREE.Mesh(new THREE.SphereGeometry(0.07, 18, 12), skinMat);
+        leftHand.position.y = -0.71;
+        leftHand.castShadow = true;
+        leftArm.add(leftHand);
+
+        const rightHand = new THREE.Mesh(new THREE.SphereGeometry(0.065, 18, 12), skinMat);
+        rightHand.position.y = -0.69;
+        rightHand.castShadow = true;
+        rightArm.add(rightHand);
+
+        const briefcase = new THREE.Group();
+        const caseBody = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.28, 0.13), caseMat);
+        caseBody.castShadow = true;
+        briefcase.add(caseBody);
+        const handle = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.015, 8, 24, Math.PI), caseMat);
+        handle.position.set(0, 0.16, 0.01);
+        handle.rotation.x = Math.PI;
+        briefcase.add(handle);
+        briefcase.position.set(0.04, -0.84, 0.02);
+        rightArm.add(briefcase);
+
+        const ground = new THREE.Mesh(new THREE.CircleGeometry(0.78, 36), new THREE.ShadowMaterial({ opacity: 0.18 }));
+        ground.rotation.x = -Math.PI / 2;
+        ground.position.y = -0.74;
+        ground.receiveShadow = true;
+        scene.add(ground);
+
+        const resize = () => {
+          const width = Math.max(1, walker.clientWidth);
+          const height = Math.max(1, walker.clientHeight);
+          renderer.setSize(width, height, false);
+          camera.aspect = width / height;
+          camera.updateProjectionMatrix();
+        };
+
+        let walkPhase = 0;
+        let lastUpdate = performance.now();
+
+        const update = (progress, direction = 1) => {
+          const now = performance.now();
+          const delta = Math.min(48, now - lastUpdate);
+          lastUpdate = now;
+          const scrollEnergy = Math.abs(targetProgress - smoothProgress);
+          walkPhase += delta * (0.0042 + scrollEnergy * 0.18);
+          const time = walkPhase;
+          const stride = Math.sin(time);
+          const counter = Math.sin(time + Math.PI);
+          const settle = Math.abs(Math.cos(time));
+
+          root.position.y = -0.52 + settle * 0.018;
+          root.rotation.y = facingAngle * direction + stride * 0.014 * direction;
+          torso.rotation.z = stride * 0.018;
+          head.rotation.y = 0.06 * direction + stride * 0.012 * direction;
+
+          leftLeg.rotation.x = stride * 0.38;
+          rightLeg.rotation.x = counter * 0.38;
+          leftLeg.rotation.z = 0.04;
+          rightLeg.rotation.z = -0.04;
+
+          leftArm.rotation.x = counter * 0.24;
+          rightArm.rotation.x = stride * 0.18;
+          leftArm.rotation.z = 0.12;
+          rightArm.rotation.z = -0.08;
+          briefcase.rotation.x = counter * 0.055;
+          briefcase.rotation.z = stride * 0.035;
+
+          renderer.render(scene, camera);
+        };
+
+        resize();
+        update(0);
+        walker.classList.add('is-3d-ready');
+
+        return { resize, update };
+      };
+
+      const render = () => {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const nextProgress = clamp(window.scrollY / maxScroll, 0, 1);
+        const progressDelta = nextProgress - targetProgress;
+        if (Math.abs(progressDelta) > 0.001) {
+          targetDirection = progressDelta > 0 ? 1 : -1;
+        }
+        targetProgress = nextProgress;
+        twilight.style.opacity = targetProgress.toFixed(3);
+
+        if (!reducedMotion && svgRect) {
+          const distance = pathLength * targetProgress;
+          const point = typeof path.getPointAtLength === 'function' ? path.getPointAtLength(distance) : getFallbackPointAtLength(distance);
+          const x = svgRect.left + (point.x / 980) * svgRect.width;
+          const y = svgRect.top + (point.y / 190) * svgRect.height;
+          targetX = x - walker.offsetWidth / 2;
+          targetY = y - walker.offsetHeight + 24;
+        }
+
+        ticking = false;
+      };
+
+      const animateWalker = () => {
+        smoothProgress += (targetProgress - smoothProgress) * 0.075;
+        smoothDirection += (targetDirection - smoothDirection) * 0.12;
+        currentX += (targetX - currentX) * 0.11;
+        currentY += (targetY - currentY) * 0.11;
+
+        const bob = Math.sin(performance.now() * 0.006) * 1.2;
+        const scale = 0.98 + smoothProgress * 0.1;
+        walker.style.setProperty('--fallback-facing', smoothDirection >= 0 ? '-1' : '1');
+        walker.style.transform = `translate3d(${currentX}px, ${currentY + bob}px, 0) scale(${scale})`;
+        if (character3d) character3d.update(smoothProgress, smoothDirection);
+
+        window.requestAnimationFrame(animateWalker);
+      };
+
+      const requestRender = () => {
+        if (!ticking) {
+          window.requestAnimationFrame(render);
+          ticking = true;
+        }
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('is-visible');
+        });
+      }, { threshold: 0.24, rootMargin: '0px 0px -10% 0px' });
+
+      panels.forEach((panel) => observer.observe(panel));
+      window.addEventListener('scroll', requestRender, { passive: true });
+      window.addEventListener('resize', () => {
+        measure();
+        requestRender();
+      }, { passive: true });
+
+      measure();
+      render();
+      if (!animationStarted && !reducedMotion) {
+        animationStarted = true;
+        currentX = targetX;
+        currentY = targetY;
+        smoothProgress = targetProgress;
+        animateWalker();
+      }
+
+      loadThree().then((loaded) => {
+        if (!loaded) return;
+        try {
+          character3d = createEmployee3d();
+          measure();
+          render();
+        } catch (error) {
+          console.error('3D employee failed to initialize:', error);
+          walker.classList.remove('is-3d-ready');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

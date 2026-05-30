@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 158" width="92" height="158" role="img" aria-label="professional employee walking">
+  <defs>
+    <linearGradient id="suit" x1="30" y1="36" x2="62" y2="136" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#717b89"/>
+      <stop offset=".48" stop-color="#323c4e"/>
+      <stop offset="1" stop-color="#101826"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="42" y1="42" x2="49" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#d7dde3" stop-opacity=".72"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="37" y1="11" x2="58" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f3d1b5"/>
+      <stop offset=".78" stop-color="#ad7b61"/>
+    </linearGradient>
+    <linearGradient id="case" x1="62" y1="91" x2="88" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6b594f"/>
+      <stop offset="1" stop-color="#252b35"/>
+    </linearGradient>
+    <filter id="softFigure" x="-25%" y="-10%" width="150%" height="125%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation=".45"/>
+      <feOffset dx=".3" dy="1.1" result="shade"/>
+      <feMerge>
+        <feMergeNode in="shade"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .leg-front { animation: legFront 1.08s ease-in-out infinite alternate; transform-origin: 49px 87px; }
+      .leg-back { animation: legBack 1.08s ease-in-out infinite alternate; transform-origin: 45px 87px; }
+      .arm-front { animation: armFront 1.08s ease-in-out infinite alternate; transform-origin: 57px 56px; }
+      .arm-back { animation: armBack 1.08s ease-in-out infinite alternate; transform-origin: 36px 55px; }
+      @keyframes legFront { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(6deg) translateY(-1px); } }
+      @keyframes legBack { from { transform: rotate(5deg) translateY(-1px); } to { transform: rotate(-5deg) translateY(0); } }
+      @keyframes armFront { from { transform: rotate(4deg); } to { transform: rotate(-5deg); } }
+      @keyframes armBack { from { transform: rotate(-5deg); } to { transform: rotate(4deg); } }
+    </style>
+  </defs>
+  <g filter="url(#softFigure)">
+    <ellipse cx="49" cy="148" rx="31" ry="7" fill="#111827" opacity=".14"/>
+
+    <path class="leg-back" d="M44 88C42 104 38 121 33 146" fill="none" stroke="#222b3b" stroke-width="7.2" stroke-linecap="round"/>
+    <path class="leg-front" d="M51 88C57 107 64 124 75 145" fill="none" stroke="#111827" stroke-width="7.4" stroke-linecap="round"/>
+    <path d="M27 148H40" fill="none" stroke="#111827" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M69 148H84" fill="none" stroke="#111827" stroke-width="5.2" stroke-linecap="round"/>
+
+    <path class="arm-back" d="M35 56C29 70 27 84 28 98" fill="none" stroke="#2b3546" stroke-width="6" stroke-linecap="round"/>
+
+    <path d="M35 42C44 37 57 38 64 47C68 61 69 76 64 91C58 98 40 99 33 91C30 75 30 56 35 42Z" fill="url(#suit)" stroke="rgba(255,255,255,.5)" stroke-width="1.1"/>
+    <path d="M44 44L47 93L53 44Z" fill="url(#shirt)" opacity=".85"/>
+    <path d="M37 44L46 62L48 44" fill="none" stroke="rgba(255,255,255,.46)" stroke-width="1.1"/>
+    <path d="M63 47L53 64L51 44" fill="none" stroke="rgba(8,13,24,.34)" stroke-width="1.1"/>
+    <path d="M47 44L51 44L50 91L47 91Z" fill="#101827" opacity=".46"/>
+
+    <path class="arm-front" d="M64 60C72 75 74 88 72 101" fill="none" stroke="#182232" stroke-width="6.2" stroke-linecap="round"/>
+    <rect x="65" y="99" width="22" height="27" rx="2.8" fill="url(#case)" stroke="rgba(255,255,255,.34)" stroke-width=".9"/>
+    <path d="M70 99C70 93 82 93 82 99" fill="none" stroke="#252b36" stroke-width="2" stroke-linecap="round"/>
+    <path d="M68 106H84" stroke="rgba(255,255,255,.16)" stroke-width="1"/>
+
+    <path d="M40 34C40 24 45 18 52 18C60 18 65 24 65 34C65 41 59 47 52 47C45 47 40 41 40 34Z" fill="url(#skin)" stroke="rgba(255,255,255,.58)" stroke-width=".9"/>
+    <path d="M39 30C40 17 56 10 66 24C59 21 49 22 39 30Z" fill="#172033"/>
+    <path d="M43 29C49 25 58 25 64 30" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M46 47H57L55 54H48Z" fill="#d7ad8e" opacity=".78"/>
+  </g>
+</svg>

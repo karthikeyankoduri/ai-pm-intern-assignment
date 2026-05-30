@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 220" width="980" height="220" role="img" aria-label="realistic architectural staircase">
+  <defs>
+    <linearGradient id="floorFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f8efe3" stop-opacity=".02"/>
+      <stop offset=".45" stop-color="#283044" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#f8efe3" stop-opacity=".03"/>
+    </linearGradient>
+    <linearGradient id="stoneTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+      <stop offset=".28" stop-color="#f2f1eb" stop-opacity=".8"/>
+      <stop offset=".72" stop-color="#bfc4c5" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#8f969d" stop-opacity=".48"/>
+    </linearGradient>
+    <linearGradient id="stoneSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b5bdc5" stop-opacity=".48"/>
+      <stop offset=".75" stop-color="#4a5568" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#1f2937" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="frontLip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".2"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".18"/>
+    </linearGradient>
+    <filter id="softDepth" x="-8%" y="-18%" width="122%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="10" dy="14" result="drop"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".24"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <ellipse cx="477" cy="184" rx="456" ry="28" fill="url(#floorFade)"/>
+  <g filter="url(#softDepth)">
+    <g opacity=".94">
+      <polygon points="32,157 151,157 121,176 2,176" fill="url(#stoneSide)"/>
+      <polygon points="32,138 151,138 151,157 32,157" fill="url(#stoneTop)"/>
+      <path d="M32 138H151" stroke="url(#frontLip)" stroke-width="2.5"/>
+
+      <polygon points="151,135 259,135 229,154 121,154" fill="url(#stoneSide)"/>
+      <polygon points="151,116 259,116 259,135 151,135" fill="url(#stoneTop)"/>
+      <path d="M151 116H259" stroke="url(#frontLip)" stroke-width="2.5"/>
+
+      <polygon points="259,113 367,113 337,132 229,132" fill="url(#stoneSide)"/>
+      <polygon points="259,94 367,94 367,113 259,113" fill="url(#stoneTop)"/>
+      <path d="M259 94H367" stroke="url(#frontLip)" stroke-width="2.5"/>
+
+      <polygon points="367,91 475,91 445,110 337,110" fill="url(#stoneSide)"/>
+      <polygon points="367,72 475,72 475,91 367,91" fill="url(#stoneTop)"/>
+      <path d="M367 72H475" stroke="url(#frontLip)" stroke-width="2.5"/>
+
+      <polygon points="475,69 583,69 553,88 445,88" fill="url(#stoneSide)"/>
+      <polygon points="475,50 583,50 583,69 475,69" fill="url(#stoneTop)"/>
+      <path d="M475 50H583" stroke="url(#frontLip)" stroke-width="2.5"/>
+
+      <polygon points="583,47 691,47 661,66 553,66" fill="url(#stoneSide)"/>
+      <polygon points="583,28 691,28 691,47 583,47" fill="url(#stoneTop)"/>
+      <path d="M583 28H691" stroke="url(#frontLip)" stroke-width="2.5"/>
+
+      <polygon points="691,27 874,27 844,46 661,46" fill="url(#stoneSide)"/>
+      <polygon points="691,8 874,8 874,27 691,27" fill="url(#stoneTop)"/>
+      <path d="M691 8H874" stroke="url(#frontLip)" stroke-width="2.5"/>
+    </g>
+    <g opacity=".25">
+      <path d="M50 125C176 95 300 73 424 48C554 23 672 3 850 -6" fill="none" stroke="#273246" stroke-width="2" stroke-linecap="round"/>
+      <path d="M52 128V147M259 84V103M475 40V59M691 -2V17" stroke="#273246" stroke-width="1.5"/>
+    </g>
+  </g>
+</svg>
